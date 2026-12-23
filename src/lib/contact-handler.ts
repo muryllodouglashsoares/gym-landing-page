@@ -16,7 +16,7 @@ export type ContactResult = { ok: true } | { ok: false; error: string };
 export const CONTACT_MESSAGES = {
   invalid: "Confira os dados informados e tente novamente.",
   unavailable:
-    "Não foi possível enviar sua mensagem agora. Tente novamente em instantes ou fale conosco pelo WhatsApp.",
+    "Não foi possível enviar sua mensagem agora. Tente novamente em instantes.",
 } as const;
 
 export const WEBHOOK_TIMEOUT_MS = 8000;

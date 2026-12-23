@@ -24,6 +24,7 @@ export const HONEYPOT_FIELD = "empresa";
  * arbitrariamente grandes ao webhook.
  */
 export const contactSchema = z.object({
+  envioId: z.string().uuid().optional(),
   nome: z
     .string()
     .trim()

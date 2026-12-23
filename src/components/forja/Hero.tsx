@@ -179,12 +179,9 @@ export function Hero() {
         <div className="grid lg:grid-cols-[1fr_auto] gap-12 items-center">
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-3 border border-ember/30 px-4 py-2 mb-8">
-              <div
-                className="w-1.5 h-1.5 rounded-full bg-ember"
-                style={{ animation: "glowPulse 2s ease-in-out infinite" }}
-              />
+              <div className="w-1.5 h-1.5 rounded-full bg-ember animate-glow-pulse" />
               <span className="font-display font-semibold text-ember text-[11px] uppercase tracking-[0.35em]">
-                São Paulo · Training Studio Premium
+                Projeto conceitual · Studio fictício
               </span>
             </div>
 

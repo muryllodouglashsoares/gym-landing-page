@@ -17,7 +17,7 @@ const REASONS = [
   {
     icon: <IconShield />,
     title: "Equipamentos Premium",
-    desc: "Parceiros Hammer Strength e Life Fitness. Manutenção semanal garantida.",
+    desc: "Máquinas e pesos livres de linha profissional, com manutenção semanal.",
   },
   {
     icon: <IconUser />,

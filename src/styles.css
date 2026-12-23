@@ -156,7 +156,7 @@
   --color-steel-700: #222222;
   --color-steel-600: #2e2e2e;
   --color-steel-500: #3d3d3d;
-  --color-steel-400: #7c7c7c;
+  --color-steel-400: #8a8a8a;
   --color-steel-300: #888888;
   --color-ice: #f5f0eb;
   --color-ice-dim: #c0bbb5;
@@ -191,46 +191,94 @@ body {
 }
 
 @keyframes fadeUp {
-  0% { opacity: 0; transform: translateY(28px); }
-  100% { opacity: 1; transform: translateY(0); }
+  0% {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @keyframes emberRise {
-  0% { opacity: 0.8; transform: translateY(0) translateX(0) scale(1); }
-  60% { opacity: 0.3; transform: translateY(-60px) translateX(var(--drift, 12px)) scale(0.6); }
-  100% { opacity: 0; transform: translateY(-110px) translateX(var(--drift, 20px)) scale(0.2); }
+  0% {
+    opacity: 0.8;
+    transform: translateY(0) translateX(0) scale(1);
+  }
+  60% {
+    opacity: 0.3;
+    transform: translateY(-60px) translateX(var(--drift, 12px)) scale(0.6);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-110px) translateX(var(--drift, 20px)) scale(0.2);
+  }
 }
 
 @keyframes scrollPulse {
-  0%, 100% { opacity: 0.8; transform: translateY(0); }
-  50% { opacity: 0.3; transform: translateY(8px); }
+  0%,
+  100% {
+    opacity: 0.8;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 0.3;
+    transform: translateY(8px);
+  }
 }
 
 @keyframes glowPulse {
-  0%, 100% { box-shadow: 0 0 16px rgba(249, 115, 22, 0.35); }
-  50% { box-shadow: 0 0 36px rgba(249, 115, 22, 0.65); }
+  0%,
+  100% {
+    box-shadow: 0 0 16px rgba(249, 115, 22, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 36px rgba(249, 115, 22, 0.65);
+  }
 }
 
-.animate-fade-up { animation: fadeUp 0.8s forwards; }
-.animate-ember-rise { animation: emberRise var(--dur, 3.5s) ease-in-out infinite; }
-.animate-scroll-pulse { animation: scrollPulse 2s ease-in-out infinite; }
-.animate-glow-pulse { animation: glowPulse 2.5s ease-in-out infinite; }
+.animate-fade-up {
+  animation: fadeUp 0.8s forwards;
+}
+.animate-ember-rise {
+  animation: emberRise var(--dur, 3.5s) ease-in-out infinite;
+}
+.animate-scroll-pulse {
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+.animate-glow-pulse {
+  animation: glowPulse 2.5s ease-in-out infinite;
+}
 
 @keyframes fadeIn {
-  0% { opacity: 0; }
-  100% { opacity: 1; }
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
 }
 
 /* Reveal-on-scroll: o item começa invisível/deslocado e anima ao entrar na
    viewport (ver componente <Reveal> em shared.tsx). */
-.reveal-init { opacity: 0; transform: translateY(28px); }
-.reveal-visible { animation: fadeUp 0.7s ease-out forwards; }
+.reveal-init {
+  opacity: 0;
+  transform: translateY(28px);
+}
+.reveal-visible {
+  animation: fadeUp 0.7s ease-out forwards;
+}
 
 /* Variante sem transform, para elementos que já têm um transform próprio
    permanente (ex.: o card de plano em destaque, com scale fixo) — evita que
    o "forwards" da animação sobrescreva esse transform ao final. */
-.reveal-fade-init { opacity: 0; }
-.reveal-fade-visible { animation: fadeIn 0.6s ease-out forwards; }
+.reveal-fade-init {
+  opacity: 0;
+}
+.reveal-fade-visible {
+  animation: fadeIn 0.6s ease-out forwards;
+}
 
 /* Acordeão (FAQ): a altura anima de 0fr para 1fr, então não há altura
    máxima fixa que possa cortar respostas longas. */
@@ -239,8 +287,13 @@ body {
   grid-template-rows: 0fr;
   transition: grid-template-rows 0.4s;
 }
-.accordion-content[data-open="true"] { grid-template-rows: 1fr; }
-.accordion-content > * { overflow: hidden; min-height: 0; }
+.accordion-content[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+.accordion-content > * {
+  overflow: hidden;
+  min-height: 0;
+}
 
 .lightbox-backdrop {
   position: fixed;
@@ -254,18 +307,32 @@ body {
   -webkit-backdrop-filter: blur(4px);
 }
 
-.gallery-item:hover .gallery-overlay { opacity: 1; }
+.gallery-item:hover .gallery-overlay {
+  opacity: 1;
+}
 
-.card-lift { transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s; }
+.card-lift {
+  transition:
+    transform 0.3s,
+    border-color 0.3s,
+    box-shadow 0.3s;
+}
 .card-lift:hover {
   transform: translateY(-4px);
   border-color: rgba(249, 115, 22, 0.4);
-  box-shadow: 0 16px 32px -12px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(249, 115, 22, 0.08);
+  box-shadow:
+    0 16px 32px -12px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(249, 115, 22, 0.08);
 }
 
-.testimonial-slide { transition: opacity 0.5s; }
+.testimonial-slide {
+  transition: opacity 0.5s;
+}
 
-.btn-ember { position: relative; overflow: hidden; }
+.btn-ember {
+  position: relative;
+  overflow: hidden;
+}
 .btn-ember::after {
   content: "";
   position: absolute;
@@ -273,23 +340,41 @@ body {
   left: -100%;
   width: 60%;
   height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.15),
+    transparent
+  );
   transition: left 0.4s;
 }
-.btn-ember:hover::after { left: 140%; }
+.btn-ember:hover::after {
+  left: 140%;
+}
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
+  html {
+    scroll-behavior: auto;
+  }
   .animate-fade-up,
   .animate-ember-rise,
   .animate-scroll-pulse,
   .animate-glow-pulse,
   .reveal-visible,
-  .reveal-fade-visible { animation: none; }
+  .reveal-fade-visible {
+    animation: none;
+  }
   /* Garante que conteúdo com reveal nunca fique preso invisível quando a
      animação é desativada. */
   .reveal-init,
-  .reveal-fade-init { opacity: 1; transform: none; }
-  .card-lift:hover { transform: none; }
-  .accordion-content { transition: none; }
+  .reveal-fade-init {
+    opacity: 1;
+    transform: none;
+  }
+  .card-lift:hover {
+    transform: none;
+  }
+  .accordion-content {
+    transition: none;
+  }
 }

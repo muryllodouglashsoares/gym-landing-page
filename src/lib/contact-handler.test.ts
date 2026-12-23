@@ -169,3 +169,22 @@ describe("processContactSubmission", () => {
     }
   });
 });
+
+describe("casos extras", () => {
+  it("erro 4xx do webhook não vira sucesso", async () => {
+    const { deps } = setup({ response: new Response("no", { status: 429 }) });
+    assert.deepEqual(await processContactSubmission(valid, deps), FAILURE);
+  });
+  it("rejeita e-mail acima de 254 caracteres", () => {
+    assert.equal(
+      accepts({ ...valid, email: `${"a".repeat(250)}@b.co` }),
+      false,
+    );
+  });
+  it("encaminha o envioId para deduplicação", async () => {
+    const { deps, calls } = setup();
+    const envioId = "3f2b8c1e-9d4a-4f6b-8a2e-1c5d7e9f0a1b";
+    await processContactSubmission({ ...valid, envioId }, deps);
+    assert.equal(JSON.parse(String(calls[0].init.body)).envioId, envioId);
+  });
+});

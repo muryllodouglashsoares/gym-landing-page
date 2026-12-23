@@ -1,5 +1,5 @@
-import { CONTACT, WHATSAPP_URL, INSTAGRAM_URL } from "./data";
-import { IconInstagram, IconWhatsapp } from "./icons";
+import { CONTACT, INSTAGRAM_URL } from "./data";
+import { IconInstagram } from "./icons";
 import { BrandMark } from "./shared";
 
 const FOOTER_LINKS = [
@@ -42,22 +42,13 @@ export function Footer() {
             >
               <IconInstagram />
             </a>
-            <a
-              href={WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="WhatsApp"
-              className="w-9 h-9 border border-steel-700 flex items-center justify-center text-steel-400 hover:border-ember hover:text-ember transition-all"
-            >
-              <IconWhatsapp />
-            </a>
           </div>
         </div>
 
         <div className="border-t border-steel-700 pt-6 flex flex-col md:flex-row justify-between gap-3">
           <p className="text-steel-400 text-xs">
-            © {new Date().getFullYear()} FORJA Training Studio. Todos os
-            direitos reservados.
+            Projeto conceitual de portfólio: marca, equipe, endereço,
+            depoimentos e números são fictícios.
           </p>
           <p className="text-steel-400 text-xs">
             {CONTACT.address} · {CONTACT.cref}

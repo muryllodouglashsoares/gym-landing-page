@@ -71,14 +71,14 @@ export function Planos() {
                   </div>
                 ))}
                 {plan.missing.map((m) => (
-                  <div key={m} className="flex items-start gap-3 opacity-30">
+                  <div key={m} className="flex items-start gap-3">
                     <span
                       aria-hidden="true"
-                      className="text-steel-500 mt-0.5 flex-shrink-0 text-sm leading-none"
+                      className="text-steel-400 mt-0.5 flex-shrink-0 text-sm leading-none"
                     >
                       —
                     </span>
-                    <span className="text-steel-500 text-sm">
+                    <span className="text-steel-400 text-sm">
                       <span className="sr-only">Não incluso: </span>
                       {m}
                     </span>

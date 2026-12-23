@@ -98,7 +98,7 @@ export function AnimatedNumber({
   durationMs?: number;
 }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const [display, setDisplay] = useState((0).toFixed(decimals));
+  const [display, setDisplay] = useState(value.toFixed(decimals));
 
   useEffect(() => {
     const node = ref.current;

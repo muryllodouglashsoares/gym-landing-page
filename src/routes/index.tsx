@@ -13,13 +13,7 @@ import { Faq } from "../components/forja/Faq";
 import { CtaFinal } from "../components/forja/CtaFinal";
 import { Contato } from "../components/forja/Contato";
 import { Footer } from "../components/forja/Footer";
-import {
-  CONTACT,
-  FAQS,
-  IMAGES,
-  PHONE_E164,
-  PLANS,
-} from "../components/forja/data";
+import { IMAGES } from "../components/forja/data";
 
 // URL pública real deste projeto de portfólio (demo publicada em Cloudflare,
 // conforme o README). A FORJA é uma academia fictícia e não possui domínio
@@ -27,46 +21,28 @@ import {
 // deste valor; se um domínio próprio for configurado, atualize os quatro.
 const SITE_URL = "https://gym-landing-page.muryllodouglash-soares.workers.dev";
 
-const TITLE = "FORJA Training Studio | Academia Premium em Pinheiros, SP";
+const TITLE = "FORJA Training Studio | Projeto conceitual de landing page";
 const DESCRIPTION =
-  "Training studio premium em Pinheiros, São Paulo. Musculação, funcional, cross training e personal com coaches CREF. Primeira aula experimental gratuita.";
+  "Projeto conceitual de portfólio: landing page de um studio de treinamento fictício em São Paulo.";
 
-// Faixa de preço derivada dos planos (PLANS), para não duplicar valores.
-const planPrices = PLANS.map((plan) => Number(plan.price));
-const priceRange = `R$${Math.min(...planPrices)}–R$${Math.max(...planPrices)}`;
-
-// Dois nós independentes (ExerciseGym e FAQPage), ambos derivados dos mesmos
-// dados exibidos na página. Não há `aggregateRating`: a página não exibe
-// avaliações verificáveis (o "500" do projeto é a contagem de alunos, não de
-// avaliações), e marcar isso como nota seria informação inventada.
+// Só descreve o site: a FORJA não existe, então não há dados de negócio local.
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "ExerciseGym",
-      "@id": `${SITE_URL}/#business`,
-      name: "FORJA Training Studio",
-      description: DESCRIPTION,
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
       url: `${SITE_URL}/`,
-      image: IMAGES.heroBg,
-      telephone: PHONE_E164,
-      priceRange,
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: CONTACT.address.split(" — ")[0],
-        addressLocality: "São Paulo",
-        addressRegion: "SP",
-        addressCountry: "BR",
-      },
+      name: "FORJA Training Studio (projeto conceitual)",
+      inLanguage: "pt-BR",
     },
     {
-      "@type": "FAQPage",
-      "@id": `${SITE_URL}/#faq`,
-      mainEntity: FAQS.map(({ q, a }) => ({
-        "@type": "Question",
-        name: q,
-        acceptedAnswer: { "@type": "Answer", text: a },
-      })),
+      "@type": "WebPage",
+      "@id": `${SITE_URL}/#webpage`,
+      url: `${SITE_URL}/`,
+      name: TITLE,
+      description: DESCRIPTION,
+      isPartOf: { "@id": `${SITE_URL}/#website` },
     },
   ],
 };
@@ -86,15 +62,17 @@ export const Route = createFileRoute("/")({
       { property: "og:site_name", content: "FORJA Training Studio" },
       { property: "og:image", content: IMAGES.heroBg },
       { property: "og:locale", content: "pt_BR" },
+      {
+        property: "og:image:alt",
+        content: "Interior de academia (foto ilustrativa)",
+      },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: TITLE },
       { name: "twitter:description", content: DESCRIPTION },
       { name: "twitter:image", content: IMAGES.heroBg },
     ],
     links: [{ rel: "canonical", href: `${SITE_URL}/` }],
-    scripts: [
-      { type: "application/ld+json", children: jsonLdString },
-    ],
+    scripts: [{ type: "application/ld+json", children: jsonLdString }],
   }),
   component: Index,
 });
@@ -102,8 +80,14 @@ export const Route = createFileRoute("/")({
 function Index() {
   return (
     <div style={{ background: "#0a0a0a" }}>
+      <a
+        href="#conteudo"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:bg-ember focus:text-charcoal focus:px-4 focus:py-2"
+      >
+        Pular para o conteúdo
+      </a>
       <Navbar />
-      <main>
+      <main id="conteudo" tabIndex={-1}>
         <Hero />
         <About />
         <Modalidades />

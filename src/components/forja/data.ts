@@ -248,26 +248,13 @@ export const FAQS = [
 
 export const CONTACT = {
   address: "Rua das Palmeiras, 847 — Pinheiros, São Paulo, SP",
-  phone: "(11) 98765-4321",
-  whatsapp: "(11) 98765-4321 — Atendimento 7h às 21h",
+  phone: "(11) 00000-0000 (fictício)",
+  whatsapp: "Desativado nesta demonstração",
   cref: "CREF 012345-G/SP",
   // @ fictício, usado apenas para fins de portfólio (a FORJA não é uma
   // academia real, então este perfil não existe/não é monitorado).
   instagramHandle: "forja.trainingstudio",
 } as const;
-
-/** Links reais de contato, derivados de CONTACT para não duplicar dados. */
-const phoneDigits = CONTACT.phone.replace(/\D/g, "");
-const whatsappDigits = phoneDigits.startsWith("55")
-  ? phoneDigits
-  : `55${phoneDigits}`;
-
-/** Telefone em formato internacional (E.164), para dados estruturados. */
-export const PHONE_E164 = `+${whatsappDigits}`;
-
-export const WHATSAPP_URL = `https://wa.me/${whatsappDigits}?text=${encodeURIComponent(
-  "Olá! Gostaria de agendar uma aula experimental na FORJA.",
-)}`;
 
 export const INSTAGRAM_URL = `https://instagram.com/${CONTACT.instagramHandle}`;
 

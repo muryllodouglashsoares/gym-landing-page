@@ -55,7 +55,7 @@ O objetivo foi construir uma landing page como a de uma agência entregaria a um
 - [x] Formulário de contato com validação dupla: client-side (React Hook Form + Zod) e server-side (`createServerFn`, como defesa em profundidade)
 - [x] Campo honeypot anti-bot no formulário
 - [x] Integração real do formulário com Make → Google Sheets
-- [x] SEO estruturado: JSON-LD (`ExerciseGym` + `FAQPage`), Open Graph, Twitter Card, `canonical`, `sitemap.xml`, `robots.txt`
+- [x] SEO estruturado: JSON-LD (`WebSite` + `WebPage`), Open Graph, Twitter Card, `canonical`, `sitemap.xml`, `robots.txt`
 - [x] Manifest PWA com ícones (incluindo variante `maskable`)
 - [x] Otimização de imagem: `srcSet`/`sizes`/`width`/`height` calculados dinamicamente para evitar Cumulative Layout Shift (CLS)
 
@@ -78,7 +78,7 @@ O objetivo foi construir uma landing page como a de uma agência entregaria a um
 
 - Paleta customizada (ember/steel/charcoal/ice) e tipografia dupla (Barlow Condensed + Outfit)
 - Micro-interações (partículas, glow pulse, reveal on scroll)
-- Labels associados a todos os campos, contraste cuidado no tema escuro, navegação por teclado, textos alternativos descritivos em todas as imagens
+- Labels associados a todos os campos, contraste verificado com axe, navegação por teclado, textos alternativos descritivos em todas as imagens
 
 ## Responsividade
 
@@ -86,7 +86,7 @@ Layout responsivo com imagens servidas em tamanhos adequados por viewport via `s
 
 ## SEO
 
-- JSON-LD (`ExerciseGym` + `FAQPage`), meta tags Open Graph e Twitter Card, `canonical`
+- JSON-LD (`WebSite` + `WebPage`), meta tags Open Graph e Twitter Card, `canonical`
 - `sitemap.xml`, `robots.txt` e manifest PWA com ícones (inclusive `maskable`)
 
 ## Como executar
@@ -109,7 +109,9 @@ Outros scripts disponíveis:
 
 ```bash
 bun run build      # build de produção
-bun run preview    # preview do build
+bun run preview    # preview do build (wrangler; rode o build antes)
+bun run typecheck  # tipos
+bun run test:e2e   # acessibilidade e formulário (requer `bunx playwright install chromium`)
 bun run lint         # eslint
 bun run format       # prettier
 bun run test         # testes do formulário (node:test, requer Node 22+)
@@ -121,7 +123,7 @@ bun run test         # testes do formulário (node:test, requer Node 22+)
 CONTACT_WEBHOOK_URL=
 ```
 
-> Variável real definida apenas na plataforma de deploy (Cloudflare Pages).
+> Variável real definida apenas na plataforma de deploy (Cloudflare Workers).
 
 ## Estrutura do projeto
 
@@ -164,9 +166,11 @@ O formulário de contato (`src/lib/contact.server.ts` + `src/lib/contact-handler
 
 Ver a seção [Configuração de ambiente](#configuração-de-ambiente) para configurar o webhook.
 
+Campos, respostas e pendências externas: [`docs/leads.md`](./docs/leads.md).
+
 ## Deploy
 
-Publicado em Cloudflare Pages (conforme URL de demo e variável `CONTACT_WEBHOOK_URL` configurada nessa plataforma).
+Publicado em Cloudflare Workers (conforme URL de demo e variável `CONTACT_WEBHOOK_URL` configurada nessa plataforma).
 
 ## Autor
 

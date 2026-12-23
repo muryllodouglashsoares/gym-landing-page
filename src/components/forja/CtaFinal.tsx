@@ -36,7 +36,7 @@ export function CtaFinal() {
           HOJE.
         </h2>
         <p
-          className="text-charcoal/70 mb-12 max-w-lg mx-auto"
+          className="text-charcoal/80 mb-12 max-w-lg mx-auto"
           style={{ fontWeight: 300, fontSize: "1.1rem" }}
         >
           Sem desculpas. Sem amanhã. Cada dia sem treinar é um dia a menos para

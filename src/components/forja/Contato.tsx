@@ -2,13 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 
-import {
-  CONTACT,
-  WHATSAPP_URL,
-  INSTAGRAM_URL,
-  MAPS_QUERY_URL,
-  MAPS_EMBED_URL,
-} from "./data";
+import { CONTACT, INSTAGRAM_URL, MAPS_QUERY_URL, MAPS_EMBED_URL } from "./data";
 import { IconPin, IconPhone, IconWhatsapp, IconInstagram } from "./icons";
 import {
   SectionLabel,
@@ -25,7 +19,7 @@ import {
 import { submitContactRequest } from "@/lib/contact.server";
 
 const inputClass =
-  "w-full bg-steel-800 border border-steel-600 text-ice px-4 py-3 text-sm placeholder-steel-300 focus:border-ember focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember transition-colors";
+  "w-full bg-steel-800 border border-steel-400 text-ice px-4 py-3 text-sm placeholder-steel-300 focus:border-ember focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember transition-colors";
 // red-400 (e não o token --destructive, pensado para fundo claro) para manter
 // contraste ≥ 4.5:1 sobre o fundo escuro do card.
 const errorClass = "text-red-400 text-xs mt-1.5";
@@ -38,6 +32,7 @@ export function Contato() {
   // Campo honeypot: não é controlado pelo react-hook-form de propósito — só
   // interessa seu valor no momento do submit, para detectar bots.
   const honeypotRef = useRef<HTMLInputElement>(null);
+  const envioId = useRef<string | null>(null);
   const successRef = useRef<HTMLDivElement>(null);
 
   // Ao enviar com sucesso o formulário some; leva o foco (e o anúncio do
@@ -57,9 +52,15 @@ export function Contato() {
 
   const onSubmit = handleSubmit(async (values) => {
     setServerError(null);
+    // O mesmo ID nas novas tentativas permite ao Make descartar duplicatas.
+    envioId.current ??= crypto.randomUUID();
     try {
       const result = await submitContactRequest({
-        data: { ...values, empresa: honeypotRef.current?.value ?? "" },
+        data: {
+          ...values,
+          envioId: envioId.current,
+          empresa: honeypotRef.current?.value ?? "",
+        },
       });
       if (result.ok) {
         setSent(true);
@@ -109,11 +110,6 @@ export function Contato() {
 
             <div className="flex gap-4">
               {[
-                {
-                  icon: <IconWhatsapp />,
-                  label: "WhatsApp",
-                  href: WHATSAPP_URL,
-                },
                 {
                   icon: <IconInstagram />,
                   label: "Instagram",
@@ -180,7 +176,8 @@ export function Contato() {
                     MENSAGEM ENVIADA!
                   </div>
                   <p className="text-steel-400 text-sm">
-                    Nossa equipe entrará em contato em até 2 horas.
+                    Demonstração concluída: a FORJA é fictícia e ninguém entrará
+                    em contato.
                   </p>
                 </div>
               ) : (
@@ -200,15 +197,22 @@ export function Contato() {
                   />
 
                   <div>
+                    <label
+                      htmlFor="nome"
+                      className="font-display font-bold text-steel-400 text-[10px] uppercase tracking-widest"
+                    >
+                      Nome completo *
+                    </label>
                     <input
                       type="text"
-                      placeholder="Seu nome completo"
-                      aria-label="Seu nome completo"
+                      id="nome"
+                      placeholder="Maria Silva"
                       autoComplete="name"
                       aria-required="true"
                       aria-invalid={!!errors.nome}
                       aria-describedby={errors.nome ? "erro-nome" : undefined}
                       className={inputClass}
+                      maxLength={120}
                       {...register("nome")}
                     />
                     {errors.nome && (
@@ -220,15 +224,24 @@ export function Contato() {
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
+                      <label
+                        htmlFor="email"
+                        className="font-display font-bold text-steel-400 text-[10px] uppercase tracking-widest"
+                      >
+                        E-mail *
+                      </label>
                       <input
                         type="email"
-                        placeholder="E-mail"
-                        aria-label="E-mail"
+                        id="email"
+                        placeholder="nome@exemplo.com"
                         autoComplete="email"
                         aria-required="true"
                         aria-invalid={!!errors.email}
-                        aria-describedby={errors.email ? "erro-email" : undefined}
+                        aria-describedby={
+                          errors.email ? "erro-email" : undefined
+                        }
                         className={inputClass}
+                        maxLength={254}
                         {...register("email")}
                       />
                       {errors.email && (
@@ -238,16 +251,23 @@ export function Contato() {
                       )}
                     </div>
                     <div>
+                      <label
+                        htmlFor="telefone"
+                        className="font-display font-bold text-steel-400 text-[10px] uppercase tracking-widest"
+                      >
+                        Telefone / WhatsApp
+                      </label>
                       <input
                         type="tel"
-                        placeholder="Telefone / WhatsApp"
-                        aria-label="Telefone ou WhatsApp"
+                        id="telefone"
+                        placeholder="(11) 91234-5678"
                         autoComplete="tel"
                         aria-invalid={!!errors.telefone}
                         aria-describedby={
                           errors.telefone ? "erro-telefone" : undefined
                         }
                         className={inputClass}
+                        maxLength={30}
                         {...register("telefone")}
                       />
                       {errors.telefone && (
@@ -281,15 +301,22 @@ export function Contato() {
                   </div>
 
                   <div>
+                    <label
+                      htmlFor="mensagem"
+                      className="font-display font-bold text-steel-400 text-[10px] uppercase tracking-widest"
+                    >
+                      Seus objetivos
+                    </label>
                     <textarea
-                      placeholder="Conte um pouco sobre seus objetivos..."
-                      aria-label="Seus objetivos"
+                      id="mensagem"
+                      placeholder="Ex.: ganhar força"
                       rows={4}
                       aria-invalid={!!errors.mensagem}
                       aria-describedby={
                         errors.mensagem ? "erro-mensagem" : undefined
                       }
                       className={`${inputClass} resize-none`}
+                      maxLength={1000}
                       {...register("mensagem")}
                     />
                     {errors.mensagem && (
